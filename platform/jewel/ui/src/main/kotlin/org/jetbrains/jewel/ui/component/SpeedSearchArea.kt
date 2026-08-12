@@ -204,9 +204,11 @@ public fun SpeedSearchArea(
 
         if (state.isVisible) {
             SpeedSearchInput(
+                speedSearchState = state,
                 state = state.textFieldState,
                 hasMatch = state.hasMatches,
                 position = state.position,
+                dismissOnLoseFocus = dismissOnLoseFocus,
                 styling = styling,
                 textStyle = textStyle,
                 textFieldStyle = textFieldStyle,
@@ -404,9 +406,11 @@ public fun ProvideSearchMatchState(
 
 @Composable
 private fun SpeedSearchInput(
+    speedSearchState: SpeedSearchState,
     state: TextFieldState,
     hasMatch: Boolean,
     position: Alignment.Vertical,
+    dismissOnLoseFocus: Boolean,
     styling: SpeedSearchStyle,
     textStyle: TextStyle,
     textFieldStyle: TextFieldStyle,
@@ -421,7 +425,10 @@ private fun SpeedSearchInput(
             }
         }
 
-    Popup(popupPositionProvider = rememberComponentRectPositionProvider(anchor, alignment)) {
+    Popup(
+        popupPositionProvider = rememberComponentRectPositionProvider(anchor, alignment),
+        onDismissRequest = if (dismissOnLoseFocus) ({ speedSearchState.hideSearch() }) else null,
+    ) {
         val focusRequester = remember { FocusRequester() }
 
         BasicTextField(
