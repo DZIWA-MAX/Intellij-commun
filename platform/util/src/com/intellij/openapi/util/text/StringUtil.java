@@ -69,8 +69,10 @@ public class StringUtil {
 
   private static final class Splitters {
     private static final Pattern EOL_SPLIT_KEEP_SEPARATORS = Pattern.compile("(?<=(\r\n|\n))|(?<=\r)(?=[^\n])");
-    private static final Pattern EOL_SPLIT_PATTERN = Pattern.compile(" *(\r|\n|\r\n)+ *");
-    private static final Pattern EOL_SPLIT_PATTERN_WITH_EMPTY = Pattern.compile(" *(\r|\n|\r\n) *");
+    private static final Pattern EOL_SPLIT_PATTERN = Pattern.compile(" *[\r\n]+ *");
+    // Specify the EOL for Windows first in the regex so we avoid matching against \r as it will be matched first, leaving \n trailing.
+    // Use ?> to say that once we match against one of the delimiters options we continue and do not backtrack.
+    private static final Pattern EOL_SPLIT_PATTERN_WITH_EMPTY = Pattern.compile(" *(?>\r\n|\r|\n) *");
     private static final Pattern EOL_SPLIT_DONT_TRIM_PATTERN = Pattern.compile("(\r|\n|\r\n)+");
   }
 
